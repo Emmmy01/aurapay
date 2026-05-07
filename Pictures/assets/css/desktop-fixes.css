@@ -1,0 +1,304 @@
+/* ============================================================
+   DESKTOP FIXES — Lamzy Elite
+   Add this file via <link> OR paste the contents into a <style>
+   tag just before </head> in your index.html.
+   Mobile (≤767px) is completely untouched.
+   ============================================================ */
+
+@media only screen and (min-width: 768px) {
+
+  /* ── Product Card Base ── */
+  .u-product-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    overflow: hidden;
+    padding: 2rem;
+    box-sizing: border-box;
+    margin-bottom: 2rem;
+  }
+
+  /* ── Consistent spacing between stacked card sections ── */
+  .width-100 + .width-100 {
+    margin-top: 2rem;
+  }
+
+  /* ── Image containers: cap size so they stay inside the card ── */
+  .u-product-card-image {
+    flex: 0 0 45%;
+    max-width: 45%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .u-product-card-image img,
+  .u-product-card-image .image {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 400px !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  /* ── Right-side image variant ── */
+  .u-product-card-image.is-product-image-right {
+    flex: 0 0 42%;
+    max-width: 42%;
+    max-height: 450px;
+    overflow: hidden;
+    margin-top: 0 !important;
+    transform: translateY(55px) !important;
+  }
+
+  .u-product-card-image.is-product-image-right img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 420px !important;
+    object-fit: contain !important;
+  }
+
+  /* ── Left-side image variant ── */
+  .u-product-card-image.is-product-image-left {
+    flex: 0 0 42%;
+    max-width: 42%;
+    max-height: 450px;
+    overflow: hidden;
+  }
+
+  .u-product-card-image.is-product-image-left img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 420px !important;
+    object-fit: contain !important;
+  }
+
+  /* ── Vertical image cards ── */
+  .u-product-card-image.is-product-image-vertical {
+    max-height: 380px;
+    overflow: hidden;
+  }
+
+  .u-product-card-image.is-product-image-vertical img {
+    max-height: 360px !important;
+    width: 100% !important;
+    object-fit: contain !important;
+  }
+
+  /* ── Content area: flex grow, no overflow ── */
+  .u-productcard-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transform: translateY(50px) !important;
+  }
+
+  /* ── PROFIT EDGE card: move to top ── */
+  .width-100:nth-of-type(4) .u-productcard-content {
+    transform: translateY(-800px) !important;
+  }
+
+  /* ── Smart Data Access card: move content down ── */
+  .u-product-card:not(.is-left-aligned) .u-productcard-content {
+    transform: translateY(65px) !important;
+  }
+
+  /* ── Smart Data Access image: move down ── */
+  .u-product-card:not(.is-left-aligned) .u-product-card-image.is-product-image-right {
+    transform: translateY(75px) !important;
+  }
+
+  /* ── My Control Board card: move content and image ── */
+  .u-product-card.is-left-aligned .u-productcard-content {
+    transform: translateY(25px) !important;
+  }
+
+  .u-product-card.is-left-aligned .u-product-card-image:not(.is-product-image-right) {
+    transform: translateY(25px) !important;
+  }
+
+  /* ── Trading Account Management: move content up ── */
+  .u-product-card:has(.u-product-card-image.is-emb) .u-productcard-content {
+    transform: translateY(-5px) !important;
+  }
+
+  /* ── Trading Account Management image: increase size significantly ── */
+  .u-product-card:has(.u-product-card-image.is-emb) .u-product-card-image.is-emb {
+    transform: translateY(20px) !important;
+  }
+
+  .u-product-card:has(.u-product-card-image.is-emb) .u-product-card-image.is-emb img {
+    width: 150% !important;
+    height: auto !important;
+  }
+
+  /* ── Signal Drop card: move content down and center (DESKTOP ONLY) ── */
+  .width-100:nth-of-type(5) .u-productcard-content {
+    transform: translateY(120px) !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  /* ── Left-aligned card: proper row layout ── */
+  .u-product-card.is-left-aligned {
+    flex-direction: row;
+    align-items: flex-start;
+    max-height: none !important;
+    overflow: hidden;
+  }
+
+  .u-product-card.is-left-aligned .u-productcard-content {
+    margin-top: 0 !important;
+  }
+
+  /* ── Vertical card: column layout ── */
+  .u-product-card.is-vertical-card {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .u-product-card.is-vertical-card .u-product-card-image {
+    flex: none;
+    max-width: 100%;
+    width: 100%;
+    max-height: 320px;
+    overflow: hidden;
+  }
+
+  .u-product-card.is-vertical-card img {
+    max-height: 300px !important;
+    object-fit: contain !important;
+  }
+
+  /* ── Grid of two vertical cards side by side ── */
+  .u-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  /* ── Trading Account Management embedded image card ── */
+  .u-product-card-image.is-product-image-right.is-emb {
+    flex: 0 0 42%;
+    max-width: 42%;
+    min-height: auto !important;
+    max-height: 500px;
+    overflow: hidden;
+    margin-top: 0 !important;
+  }
+
+  .u-product-card-image.is-product-image-right.is-emb img {
+    width: 90% !important;
+    max-height: 480px !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  /* ── Remove any negative margin-top overrides on content ── */
+  .u-product-card .u-productcard-content {
+    margin-top: 0 !important;
+  }
+
+  /* ── Gap between major feature sections ── */
+  .vflex.gap-4em > .width-100 + .width-100 {
+    margin-top: 2rem;
+  }
+
+  /* ── Icon list: two-column grid ── */
+  .u-icons-flex.is-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 1rem;
+  }
+
+  /* ── Card buttons: wrap properly ── */
+  .u-card-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ── Responsive heading sizes ── */
+  .u-productcard-content h3 {
+    font-size: clamp(1.25rem, 2vw, 2rem) !important;
+    line-height: 1.2;
+  }
+
+  .u-productcard-description {
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+  }
+
+  .u-section-heading h2 {
+    font-size: clamp(1.8rem, 3.5vw, 3.5rem);
+  }
+
+  /* ── "Built for Traders" section: align ALL text to the left edge ── */
+  /* The inline style has margin-left: -60px on the h2 which pushes it right;
+     we override it here so subtitle, heading and paragraph all line up */
+  .u-section-heading {
+    text-align: left !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .u-section-heading h2 {
+    text-align: left !important;
+    margin-left: 0 !important;   /* neutralise the -60px inline style */
+    max-width: 100% !important;
+    transform: translateX(-100px) !important;
+  }
+
+  .u-section-heading p {
+    text-align: left !important;
+    margin-left: 0 !important;
+  }
+
+  /* The subtitle "This Na Where The Real Ones Trade." */
+  .u-op-50 {
+    text-align: left !important;
+  }
+
+  /* The whole heading+subtitle wrapper */
+  .vflex-left-center.gap-2em {
+    align-items: flex-start !important;
+  }
+
+  .vflex-left-top.gap-4em > .vflex-left-center {
+    align-items: flex-start !important;
+  }
+
+}
+
+/* ── Mid-range desktops: tighten further ── */
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+
+  .u-product-card {
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .u-product-card-image,
+  .u-product-card-image.is-product-image-right,
+  .u-product-card-image.is-product-image-left {
+    flex: 0 0 40%;
+    max-width: 40%;
+  }
+
+  .u-product-card-image img,
+  .u-product-card-image.is-product-image-right img,
+  .u-product-card-image.is-product-image-left img {
+    max-height: 320px !important;
+  }
+
+  .u-cards-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+}
